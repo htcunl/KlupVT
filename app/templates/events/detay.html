@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ etkinlik.baslik }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <span class="badge bg-primary">{{ etkinlik.tur }}</span>
+    {% if kulup %}<a href="{{ url_for('clubs.profil', slug=kulup.slug) }}" class="badge bg-secondary text-decoration-none">{{ kulup.ad }}</a>{% endif %}
+    <h2 class="mt-2">{{ etkinlik.baslik }}</h2>
+    <p class="text-muted"><i class="bi bi-calendar"></i> {{ etkinlik.tarih.strftime('%d.%m.%Y') }} · <i class="bi bi-clock"></i> {{ etkinlik.saat or etkinlik.tarih.strftime('%H:%M') }}
+    · <i class="bi bi-geo-alt"></i> {{ etkinlik.konum }}</p>
+    <p>{{ etkinlik.aciklama }}</p>
+    <p>Kontenjan: <strong>{{ katilimci_say }}</strong>{% if etkinlik.kapasite %} / {{ etkinlik.kapasite }}{% endif %}
+    · Durum: {% if katilim %}<span class="badge bg-success">{{ katilim.durum }}</span>{% else %}<span class="badge bg-secondary">Kayıtlı değil</span>{% endif %}</p>
+    {% if current_user.is_authenticated %}
+      {% if katilim %}
+      <form method="post" action="{{ url_for('events.katilim_iptal', event_id=etkinlik._id) }}" class="d-inline"><button class="btn btn-outline-danger">Kaydı İptal</button></form>
+      {% else %}
+      <form method="post" action="{{ url_for('events.katil', event_id=etkinlik._id) }}" class="d-inline"><button class="btn btn-success">Katıl</button></form>
+      {% endif %}
+    {% else %}
+    <a href="{{ url_for('auth.giris') }}" class="btn btn-primary">Katılmak için giriş</a>
+    {% endif %}
+    {% if yonetici %}
+    <a href="{{ url_for('events.katilimcilar', event_id=etkinlik._id) }}" class="btn btn-outline-secondary ms-2">Katılan listesi</a>
+    <a href="{{ url_for('events.qr_checkin', event_id=etkinlik._id, token=etkinlik.qr_token) }}" class="btn btn-outline-warning ms-2">QR Giriş</a>
+    {% endif %}
+    <hr>
+    <h5>Yorumlar & Puanlama {% if ort_puan %}<span class="badge bg-warning text-dark">★ {{ ort_puan }}</span>{% endif %}</h5>
+    {% if current_user.is_authenticated %}
+    <form method="post" action="{{ url_for('comments.ekle', event_id=etkinlik._id) }}" class="mb-3">
+      <textarea name="yorum" class="form-control mb-2" rows="2" placeholder="Geri bildiriminiz..." required></textarea>
+      <div class="d-flex gap-2 align-items-center">
+        <label class="small">Puan:</label>
+        <select name="puan" class="form-select form-select-sm w-auto">{% for i in range(5,0,-1) %}<option value="{{ i }}">{{ i }} ★</option>{% endfor %}</select>
+        <button class="btn btn-sm btn-primary">Gönder</button>
+      </div>
+    </form>
+    {% endif %}
+    {% for y in yorumlar %}
+    <div class="card mb-2"><div class="card-body py-2">
+      <strong>{{ y.kullanici.ad if y.kullanici else 'Anonim' }}</strong> <span class="text-warning">{% for i in range(y.puan) %}★{% endfor %}</span>
+      <p class="mb-0 small">{{ y.yorum }}</p>
+      {% if current_user.is_authenticated and yonetici or (y.kullanici and y.kullanici._id|string == current_user.id) %}
+      <form method="post" action="{{ url_for('comments.sil', comment_id=y._id) }}" class="mt-1"><button class="btn btn-link btn-sm text-danger p-0">Sil</button></form>
+      {% endif %}
+    </div></div>
+    {% else %}<p class="text-muted small">Henüz yorum yok.</p>{% endfor %}
+  </div>
+  <div class="col-lg-4">
+    {% if yonetici %}
+    <div class="card shadow-sm mb-3"><div class="card-body text-center">
+      <h6>QR ile Giriş</h6>
+      <img src="{{ url_for('events.qr_gorsel', event_id=etkinlik._id) }}" alt="QR" class="img-fluid" style="max-width:200px">
+      <p class="small text-muted mt-2">Katılımcılar bu QR ile işaretlenir</p>
+    </div></div>
+    {% endif %}
+    <a href="{{ url_for('events.liste') }}" class="btn btn-link">← Etkinliklere dön</a>
+  </div>
+</div>
+{% endblock %}

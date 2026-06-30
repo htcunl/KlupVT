@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Galeri{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4 flex-wrap gap-2">
+  <h2><i class="bi bi-images me-2"></i>Galeri</h2>
+  <div>
+    <a href="{{ url_for('media.liste') }}" class="btn btn-sm btn-outline-secondary">Tümü</a>
+    <a href="{{ url_for('media.liste', tur='foto') }}" class="btn btn-sm btn-outline-secondary">Foto</a>
+    <a href="{{ url_for('media.liste', tur='video') }}" class="btn btn-sm btn-outline-secondary">Video</a>
+    {% if current_user.is_authenticated %}
+    <a href="{{ url_for('media.yukle') }}" class="btn btn-sm btn-primary">Yükle</a>
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.rol in ['admin','yonetici'] %}
+    <a href="{{ url_for('media.bekleyen') }}" class="btn btn-sm btn-warning">Onay Bekleyen</a>
+    {% endif %}
+  </div>
+</div>
+<div class="row g-3">
+{% for m in medya_listesi %}
+  <div class="col-md-4 gallery-item">
+    <div class="card shadow-sm h-100">
+      {% if m.tur == 'video' %}
+      <video src="{{ url_for('static', filename='uploads/' + m.dosya) }}" controls class="w-100"></video>
+      {% else %}
+      <img src="{{ url_for('static', filename='uploads/' + m.dosya) }}" alt="{{ m.baslik }}">
+      {% endif %}
+      <div class="card-body"><h6>{{ m.baslik }}</h6><small class="text-muted">{{ m.tur }}</small></div>
+    </div>
+  </div>
+{% else %}<p class="text-muted">Galeri boş.</p>{% endfor %}
+</div>
+{% endblock %}

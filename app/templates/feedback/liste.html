@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mesajlar{% endblock %}
+{% block content %}
+<h2 class="mb-4">Gelen Mesajlar</h2>
+{% for m in mesajlar %}
+<div class="card mb-3 shadow-sm {% if not m.okundu %}border-warning{% endif %}">
+  <div class="card-body">
+    <h6>{{ m.konu }} <span class="badge bg-secondary">{{ m.tur }}</span></h6>
+    <p>{{ m.mesaj }}</p>
+    <small>{{ m.ad }} — {{ m.email }} — {{ m.olusturma.strftime('%d.%m.%Y') if m.olusturma else '' }}</small>
+    <form method="post" action="{{ url_for('feedback.yanit', msg_id=m._id) }}" class="mt-2">
+      <textarea name="yanit" class="form-control mb-2" rows="2" placeholder="Yanıt yazın">{{ m.yanit or '' }}</textarea>
+      <button class="btn btn-sm btn-primary">Yanıtla / Okundu</button>
+    </form>
+  </div>
+</div>
+{% else %}<p class="text-muted">Mesaj yok.</p>{% endfor %}
+{% endblock %}

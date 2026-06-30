@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Duyuru Oluştur{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-4">Yeni Duyuru</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3"><label class="form-label">Kulüp</label>
+    <select name="kulup_id" class="form-select" required>{% for k in kulupler %}<option value="{{ k._id }}">{{ k.ad }}</option>{% endfor %}</select>
+  </div>
+  <div class="mb-3"><label class="form-label">Başlık</label><input name="baslik" class="form-control" required placeholder="Hackathon Başvuruları Açıldı"></div>
+  <div class="mb-3"><label class="form-label">İçerik</label><textarea name="icerik" class="form-control" rows="4" required></textarea></div>
+  <div class="mb-3"><label class="form-label">Önem</label>
+    <select name="onem" class="form-select"><option value="normal">Normal</option><option value="yuksek">Yüksek</option><option value="acil">Acil</option></select>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Görsel (opsiyonel)</label><input type="file" name="gorsel" class="form-control" accept="image/*"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">PDF (opsiyonel)</label><input type="file" name="pdf" class="form-control" accept=".pdf"></div>
+  </div>
+  <button class="btn btn-primary">Yayınla</button>
+</form>
+</div></div></div>
+{% endblock %}

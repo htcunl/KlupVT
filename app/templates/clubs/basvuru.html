@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ kulup.ad }} — Başvuru{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-1">{{ kulup.ad }}</h2>
+<p class="text-muted mb-4">Üyelik başvuru formu</p>
+<form method="post">
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Ad</label><input name="ad" class="form-control" required value="{{ current_user.ad if current_user.is_authenticated else '' }}"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Soyad</label><input name="soyad" class="form-control" required value="{{ current_user.soyad if current_user.is_authenticated else '' }}"></div>
+  </div>
+  <div class="mb-3"><label class="form-label">E-posta</label><input type="email" name="email" class="form-control" required value="{{ current_user.email if current_user.is_authenticated else '' }}"></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Bölüm</label><input name="bolum" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Sınıf</label><input name="sinif" class="form-control" required placeholder="örn. 2"></div>
+  </div>
+  <div class="mb-3"><label class="form-label">Neden katılmak istiyorsunuz?</label><textarea name="motivasyon" class="form-control" rows="3" required></textarea></div>
+  <div class="mb-3"><label class="form-label">Yetenekler / İlgi alanları</label><textarea name="yetenekler" class="form-control" rows="2" placeholder="Python, tasarım, organizasyon..."></textarea></div>
+  <button class="btn btn-primary w-100">Başvuruyu Gönder</button>
+</form>
+</div></div></div>
+{% endblock %}

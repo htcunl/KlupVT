@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Üyelik Başvurusu{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-4">Kulüp Üyelik Başvurusu</h2>
+<form method="post">
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Ad</label><input name="ad" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Soyad</label><input name="soyad" class="form-control" required></div>
+  </div>
+  <div class="mb-3"><label class="form-label">E-posta</label><input type="email" name="email" class="form-control" required></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Öğrenci No</label><input name="ogrenci_no" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Bölüm</label><input name="bolum" class="form-control" required></div>
+  </div>
+  <div class="mb-3"><label class="form-label">Motivasyon</label><textarea name="motivasyon" class="form-control" rows="4" required></textarea></div>
+  <button class="btn btn-primary">Başvur</button>
+</form>
+</div></div></div>
+{% endblock %}

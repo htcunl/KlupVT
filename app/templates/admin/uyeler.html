@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Üye Yönetimi{% endblock %}
+{% block content %}
+<h2 class="mb-4">Üye Yönetimi</h2>
+<div class="table-responsive card shadow">
+<table class="table table-hover mb-0">
+<thead class="table-light"><tr><th>Ad Soyad</th><th>E-posta</th><th>Rol</th><th>Durum</th><th>İşlem</th></tr></thead>
+<tbody>
+{% for u in kullanicilar %}
+<tr>
+  <td>{{ u.ad }} {{ u.soyad }}</td>
+  <td>{{ u.email }}</td>
+  <td><span class="badge bg-primary">{{ u.rol }}</span></td>
+  <td>{% if u.aktif %}<span class="text-success">Aktif</span>{% else %}Pasif{% endif %}</td>
+  <td>
+    {% if current_user.rol == 'admin' %}
+    <form method="post" action="{{ url_for('admin.rol_guncelle', user_id=u._id) }}" class="d-inline">
+      <select name="rol" class="form-select form-select-sm d-inline w-auto">
+        <option value="uye" {% if u.rol=='uye' %}selected{% endif %}>Üye</option>
+        <option value="yonetici" {% if u.rol=='yonetici' %}selected{% endif %}>Yönetici</option>
+        <option value="admin" {% if u.rol=='admin' %}selected{% endif %}>Admin</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Kaydet</button>
+    </form>
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<a href="{{ url_for('admin.panel') }}" class="btn btn-link mt-2">← Panele dön</a>
+{% endblock %}

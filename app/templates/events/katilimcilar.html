@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Katılım Takibi{% endblock %}
+{% block content %}
+<h2 class="mb-3">{{ etkinlik.baslik }} — Katılımcılar</h2>
+<div class="table-responsive card shadow">
+  <table class="table table-hover mb-0">
+    <thead class="table-light"><tr><th>Üye</th><th>E-posta</th><th>Durum</th><th>İşlem</th></tr></thead>
+    <tbody>
+      {% for k in katilimlar %}
+      <tr>
+        <td>{{ k.kullanici.ad }} {{ k.kullanici.soyad }}</td>
+        <td>{{ k.kullanici.email }}</td>
+        <td><span class="badge bg-info">{{ k.durum }}</span></td>
+        <td class="table-actions">
+          <form method="post" action="{{ url_for('events.katilim_durum', event_id=etkinlik._id, part_id=k._id) }}">
+            <select name="durum" class="form-select form-select-sm d-inline-block w-auto">
+              <option value="kayitli" {% if k.durum=='kayitli' %}selected{% endif %}>Kayıtlı</option>
+              <option value="katildi" {% if k.durum=='katildi' %}selected{% endif %}>Katıldı</option>
+              <option value="katilmadi" {% if k.durum=='katilmadi' %}selected{% endif %}>Katılmadı</option>
+              <option value="iptal" {% if k.durum=='iptal' %}selected{% endif %}>İptal</option>
+            </select>
+            <button class="btn btn-sm btn-primary">Güncelle</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="text-muted text-center">Katılımcı yok</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<a href="{{ url_for('events.detay', event_id=etkinlik._id) }}" class="btn btn-link mt-2">← Etkinliğe dön</a>
+{% endblock %}

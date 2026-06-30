@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}QR Giriş — {{ etkinlik.baslik }}{% endblock %}
+{% block content %}
+<h2 class="mb-3">QR Giriş: {{ etkinlik.baslik }}</h2>
+<div class="row">
+  <div class="col-md-4 text-center mb-3">
+    <img src="{{ url_for('events.qr_gorsel', event_id=etkinlik._id) }}" class="img-fluid border rounded" alt="QR">
+  </div>
+  <div class="col-md-8">
+    <table class="table table-sm">
+      <thead><tr><th>Üye</th><th>Durum</th><th>QR</th><th></th></tr></thead>
+      <tbody>
+        {% for k in katilimcilar %}
+        <tr>
+          <td>{{ k.kullanici.ad }} {{ k.kullanici.soyad }}</td>
+          <td>{{ k.durum }}</td>
+          <td>{% if k.qr_giris %}<i class="bi bi-check-circle text-success"></i>{% else %}—{% endif %}</td>
+          <td>
+            <form method="post"><input type="hidden" name="kullanici_id" value="{{ k.kullanici_id }}">
+            <button class="btn btn-sm btn-success" {% if k.durum=='katildi' %}disabled{% endif %}>Giriş işaretle</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

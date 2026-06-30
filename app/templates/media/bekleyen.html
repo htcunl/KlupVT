@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Onay Bekleyen Medya{% endblock %}
+{% block content %}
+<h2 class="mb-4">Onay Bekleyen Medya</h2>
+{% for m in medya_listesi %}
+<div class="card mb-2 shadow-sm"><div class="card-body d-flex justify-content-between align-items-center">
+  <div><strong>{{ m.baslik }}</strong> — {{ m.tur }} ({{ m.yukleyen.ad if m.yukleyen else '' }})</div>
+  <form method="post" action="{{ url_for('media.onay', media_id=m._id) }}"><button class="btn btn-success btn-sm">Onayla</button></form>
+</div></div>
+{% else %}<p class="text-muted">Bekleyen medya yok.</p>{% endfor %}
+{% endblock %}

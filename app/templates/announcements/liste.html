@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Duyurular{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+  <h2><i class="bi bi-megaphone me-2"></i>Duyurular</h2>
+  {% if current_user.is_authenticated %}<a href="{{ url_for('announcements.olustur') }}" class="btn btn-primary">Yeni Duyuru</a>{% endif %}
+</div>
+{% for d in duyurular %}
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    {% if d.gorsel %}<img src="{{ url_for('static', filename='uploads/' + d.gorsel) }}" class="img-fluid rounded mb-2" style="max-height:200px" alt="">{% endif %}
+    <h5>{{ d.baslik }}{% if d.kulup %} <small class="text-muted">— {{ d.kulup.ad }}</small>{% endif %}
+      {% if d.onem == 'acil' %}<span class="badge badge-onem-acil">Acil</span>{% endif %}
+    </h5>
+    <p>{{ d.icerik }}</p>
+    {% if d.pdf %}<a href="{{ url_for('static', filename='uploads/' + d.pdf) }}" class="btn btn-sm btn-outline-danger" target="_blank"><i class="bi bi-file-pdf"></i> PDF</a>{% endif %}
+    <small class="text-muted d-block mt-2">{{ d.olusturma.strftime('%d.%m.%Y') if d.olusturma else '' }}</small>
+    {% if current_user.is_authenticated and d.kulup_id %}
+    <form method="post" action="{{ url_for('announcements.sil', duyuru_id=d._id) }}" class="float-end" onsubmit="return confirm('Silinsin mi?')"><button class="btn btn-sm btn-outline-danger">Sil</button></form>
+    {% endif %}
+  </div>
+</div>
+{% else %}<p class="text-muted">Duyuru yok.</p>{% endfor %}
+{% endblock %}

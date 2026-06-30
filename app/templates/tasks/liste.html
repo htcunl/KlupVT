@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Görevler{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-kanban me-2"></i>Görev Yönetimi</h2>
+{% if yonetici %}
+<div class="card mb-4 shadow-sm"><div class="card-body">
+<h5>Yeni Görev</h5>
+<form method="post" action="{{ url_for('tasks.olustur') }}" class="row g-2">
+  <div class="col-md-3"><select name="kulup_id" class="form-select" required>{% for k in kulupler %}<option value="{{ k._id }}">{{ k.ad }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><input name="baslik" class="form-control" placeholder="Afiş tasarımı..." required></div>
+  <div class="col-md-2"><select name="atanan_id" class="form-select" required>
+    {% for u in uyeler %}<option value="{{ u.kullanici_id }}">{{ u.kullanici.ad }} {{ u.kullanici.soyad }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><select name="oncelik" class="form-select"><option value="dusuk">Düşük</option><option value="orta" selected>Orta</option><option value="yuksek">Yüksek</option></select></div>
+  <div class="col-md-1"><input type="date" name="son_tarih" class="form-control"></div>
+  <div class="col-md-1"><button class="btn btn-primary w-100">Ata</button></div>
+</form>
+</div></div>
+{% endif %}
+{% for g in gorevler %}
+<div class="card mb-2 shadow-sm border-start border-4 {% if g.oncelik=='yuksek' %}border-danger{% elif g.oncelik=='orta' %}border-warning{% else %}border-secondary{% endif %}">
+  <div class="card-body d-flex justify-content-between flex-wrap gap-2">
+    <div>
+      <h6>{{ g.baslik }} <span class="badge bg-secondary">{{ g.durum }}</span></h6>
+      <small class="text-muted">{{ g.kulup.ad if g.kulup else '' }} · Atanan: {{ g.atanan.ad if g.atanan else '-' }} · Teslim: {{ g.son_tarih.strftime('%d.%m.%Y') if g.son_tarih else '-' }}</small>
+      {% if g.aciklama %}<p class="small mb-0 mt-1">{{ g.aciklama }}</p>{% endif %}
+    </div>
+    <form method="post" action="{{ url_for('tasks.durum_guncelle', task_id=g._id) }}">
+      <select name="durum" class="form-select form-select-sm d-inline w-auto">
+        <option value="beklemede">Beklemede</option><option value="devam">Devam</option><option value="tamamlandi">Tamamlandı</option>
+      </select>
+      <button class="btn btn-sm btn-outline-primary">Güncelle</button>
+    </form>
+  </div>
+</div>
+{% else %}<p class="text-muted">Görev yok.</p>{% endfor %}
+{% endblock %}

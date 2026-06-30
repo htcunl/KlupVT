@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Medya Yükle{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-4">Fotoğraf / Video Yükle</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3"><label class="form-label">Başlık</label><input name="baslik" class="form-control"></div>
+  <div class="mb-3"><label class="form-label">Açıklama</label><textarea name="aciklama" class="form-control" rows="2"></textarea></div>
+  <div class="mb-3"><label class="form-label">Dosya</label><input type="file" name="dosya" class="form-control" accept="image/*,video/*" required></div>
+  <button class="btn btn-primary">Yükle</button>
+</form>
+</div></div></div></div>
+{% endblock %}

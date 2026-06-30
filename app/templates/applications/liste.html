@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Başvurular{% endblock %}
+{% block content %}
+<h2 class="mb-4">Kulüp Başvuruları</h2>
+<div class="mb-3">
+  <a href="{{ url_for('applications.liste') }}" class="btn btn-sm btn-outline-secondary">Tümü</a>
+  <a href="{{ url_for('applications.liste', durum='beklemede') }}" class="btn btn-sm btn-outline-warning">Bekleyen</a>
+</div>
+{% for b in basvurular %}
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <h5>{{ b.ad }} {{ b.soyad }} — {{ b.kulup.ad if b.kulup else '' }} <span class="badge bg-info">{{ b.durum }}</span></h5>
+    <p class="small mb-1">{{ b.email }} · {{ b.bolum }} · Sınıf: {{ b.sinif or '-' }}</p>
+    <p><strong>Motivasyon:</strong> {{ b.motivasyon }}</p>
+    {% if b.yetenekler %}<p><strong>Yetenekler:</strong> {{ b.yetenekler }}</p>{% endif %}
+    {% if b.durum == 'beklemede' %}
+    <form method="post" action="{{ url_for('applications.degerlendir', app_id=b._id) }}" class="d-inline">
+      <input type="hidden" name="durum" value="onaylandi"><button class="btn btn-sm btn-success">Onayla</button>
+    </form>
+    <form method="post" action="{{ url_for('applications.degerlendir', app_id=b._id) }}" class="d-inline ms-1">
+      <input type="hidden" name="durum" value="reddedildi"><button class="btn btn-sm btn-danger">Reddet</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% else %}<p class="text-muted">Başvuru yok.</p>{% endfor %}
+{% endblock %}

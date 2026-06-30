@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-graph-up me-2"></i>Admin Dashboard</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat-dash p-3 text-center"><h3>{{ istatistik.kulup }}</h3><small class="text-muted">Toplam Kulüp</small></div></div>
+  <div class="col-md-3"><div class="card stat-dash p-3 text-center"><h3>{{ istatistik.kullanici }}</h3><small class="text-muted">Kayıtlı Kullanıcı</small></div></div>
+  <div class="col-md-3"><div class="card stat-dash p-3 text-center"><h3>{{ istatistik.uye }}</h3><small class="text-muted">Aktif Üyelik</small></div></div>
+  <div class="col-md-3"><div class="card stat-dash p-3 text-center"><h3>{{ istatistik.etkinlik }}</h3><small class="text-muted">Toplam Etkinlik</small></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm p-3"><h5>Aylık Etkinlikler</h5><canvas id="etkinlikChart" height="120"></canvas></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm p-3"><h5>En Aktif Kulüpler</h5>
+      <ul class="list-group list-group-flush">
+        {% for k in en_aktif %}
+        <li class="list-group-item d-flex justify-content-between"><span>{{ k.ad }}</span><span class="badge bg-primary">{{ k.skor }} puan</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="mt-4 d-flex flex-wrap gap-2">
+  <a href="{{ url_for('applications.liste', durum='beklemede') }}" class="btn btn-warning">Bekleyen başvuru ({{ istatistik.bekleyen_basvuru }})</a>
+  <a href="{{ url_for('admin.uyeler') }}" class="btn btn-outline-primary">Kullanıcılar</a>
+  <a href="{{ url_for('announcements.olustur') }}" class="btn btn-outline-primary">Duyuru ekle</a>
+  <a href="{{ url_for('events.olustur') }}" class="btn btn-outline-primary">Etkinlik ekle</a>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('etkinlikChart'), {
+  type: 'bar',
+  data: { labels: {{ aylar|tojson }}, datasets: [{ label: 'Etkinlik', data: {{ etkinlik_aylik|tojson }}, backgroundColor: '#3b82f6' }] },
+  options: { scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+});
+</script>
+{% endblock %}

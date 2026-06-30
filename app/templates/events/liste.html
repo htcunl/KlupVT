@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Etkinlikler{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <h2><i class="bi bi-calendar-event me-2"></i>Etkinlikler</h2>
+  {% if current_user.is_authenticated %}<a href="{{ url_for('events.olustur') }}" class="btn btn-primary">+ Etkinlik</a>{% endif %}
+</div>
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-4"><select name="kulup" class="form-select" onchange="this.form.submit()">
+    <option value="">Tüm kulüpler</option>
+    {% for k in kulupler %}<option value="{{ k._id }}" {% if request.args.kulup==k._id|string %}selected{% endif %}>{{ k.ad }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-4"><select name="tur" class="form-select" onchange="this.form.submit()">
+    <option value="">Tüm türler</option>
+    {% for t in turler %}<option value="{{ t }}" {% if request.args.tur==t %}selected{% endif %}>{{ t|capitalize }}</option>{% endfor %}
+  </select></div>
+</form>
+<div class="row g-3">
+  {% for e in etkinlikler %}
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <span class="badge bg-primary">{{ e.tur }}</span>
+        {% if e.kulup %}<span class="badge bg-secondary">{{ e.kulup.ad }}</span>{% endif %}
+        <h5 class="mt-2">{{ e.baslik }}</h5>
+        <p class="small text-muted mb-2">{{ e.tarih.strftime('%d.%m.%Y') }} {{ e.saat or '' }} · {{ e.konum }}</p>
+        <p class="small">Katılım: {{ e.katilimci_sayisi }}{% if e.kapasite %}/{{ e.kapasite }}{% endif %}</p>
+        <a href="{{ url_for('events.detay', event_id=e._id) }}" class="btn btn-sm btn-outline-primary">Detay</a>
+        {% if e._id|string in katilimlar %}<span class="badge bg-success ms-1">Kayıtlı</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}<p class="text-muted">Etkinlik bulunamadı.</p>{% endfor %}
+</div>
+{% endblock %}

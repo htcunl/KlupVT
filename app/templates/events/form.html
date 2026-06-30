@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Etkinlik Oluştur{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-4">Yeni Etkinlik</h2>
+<form method="post">
+  <div class="mb-3"><label class="form-label">Kulüp</label>
+    <select name="kulup_id" class="form-select" required>{% for k in kulupler %}<option value="{{ k._id }}">{{ k.ad }}</option>{% endfor %}</select>
+  </div>
+  <div class="mb-3"><label class="form-label">Başlık</label><input name="baslik" class="form-control" required></div>
+  <div class="mb-3"><label class="form-label">Tür</label>
+    <select name="tur" class="form-select">{% for t in turler %}<option value="{{ t }}">{{ t|capitalize }}</option>{% endfor %}</select>
+  </div>
+  <div class="mb-3"><label class="form-label">Açıklama</label><textarea name="aciklama" class="form-control" rows="3" required></textarea></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Tarih-Saat</label><input type="datetime-local" name="tarih" class="form-control" required></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Saat (metin)</label><input name="saat" class="form-control" placeholder="14:00"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Kapasite</label><input type="number" name="kapasite" class="form-control" value="50" min="0"></div>
+  </div>
+  <div class="mb-3"><label class="form-label">Konum</label><input name="konum" class="form-control" required></div>
+  <button class="btn btn-primary">Oluştur</button>
+</form>
+</div></div></div></div>
+{% endblock %}

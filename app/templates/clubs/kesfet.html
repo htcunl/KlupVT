@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Kulüpler{% endblock %}
+{% block content %}
+<h2 class="mb-4">Tüm Kulüpler</h2>
+<div class="mb-3">
+  <a href="{{ url_for('clubs.kesfet') }}" class="btn btn-sm {% if not secili %}btn-primary{% else %}btn-outline-primary{% endif %}">Tümü</a>
+  {% for k in kategoriler %}<a href="{{ url_for('clubs.kesfet', kategori=k) }}" class="btn btn-sm {% if secili==k %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ k }}</a>{% endfor %}
+</div>
+<div class="row g-4">
+  {% for k in kulupler %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card club-card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="club-logo mb-2" style="background:{{ k.renk or '#3b82f6' }}"><i class="bi bi-{{ k.logo or 'people' }}"></i></div>
+        <h5>{{ k.ad }}</h5>
+        <p class="small text-muted">{{ k.aciklama[:80] }}...</p>
+        <p class="small"><strong>{{ k.uye_sayisi }}</strong> üye · <strong>{{ k.etkinlik_sayisi }}</strong> etkinlik · {{ k.kategori }}</p>
+        <a href="{{ url_for('clubs.profil', slug=k.slug) }}" class="btn btn-primary btn-sm">Profil</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

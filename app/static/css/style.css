@@ -1,0 +1,61 @@
+:root {
+  --klup-primary: #1e40af;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f0f4f8;
+}
+
+.hero-platform {
+  background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.club-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.club-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12) !important;
+}
+
+.club-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.club-logo.lg {
+  width: 80px;
+  height: 80px;
+  font-size: 2rem;
+}
+
+.club-hero .club-logo {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.stat-dash {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.badge-onem-acil { background: #dc3545; }
+.badge-onem-yuksek { background: #fd7e14; }
+
+.gallery-item img,
+.gallery-item video {
+  object-fit: cover;
+  height: 160px;
+  width: 100%;
+}

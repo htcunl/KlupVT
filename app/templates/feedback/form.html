@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}İletişim{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="card shadow"><div class="card-body p-4">
+<h2 class="mb-4">İletişim & Geri Bildirim</h2>
+<form method="post">
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Ad</label><input name="ad" class="form-control" required value="{{ current_user.ad if current_user.is_authenticated else '' }}"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">E-posta</label><input type="email" name="email" class="form-control" required value="{{ current_user.email if current_user.is_authenticated else '' }}"></div>
+  </div>
+  <div class="mb-3"><label class="form-label">Tür</label>
+    <select name="tur" class="form-select"><option value="iletisim">İletişim</option><option value="geri_bildirim">Geri Bildirim</option><option value="oneri">Öneri</option><option value="sikayet">Şikayet</option></select>
+  </div>
+  <div class="mb-3"><label class="form-label">Konu</label><input name="konu" class="form-control" required></div>
+  <div class="mb-3"><label class="form-label">Mesaj</label><textarea name="mesaj" class="form-control" rows="5" required></textarea></div>
+  <button class="btn btn-primary">Gönder</button>
+</form>
+</div></div></div>
+{% endblock %}

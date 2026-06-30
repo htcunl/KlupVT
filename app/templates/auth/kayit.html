@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Kayıt Ol{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h2 class="mb-4">Üye Kaydı</h2>
+        <form method="post">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ad</label>
+              <input type="text" name="ad" class="form-control" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Soyad</label>
+              <input type="text" name="soyad" class="form-control" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Şifre</label>
+            <input type="password" name="sifre" class="form-control" minlength="6" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Öğrenci No</label>
+              <input type="text" name="ogrenci_no" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Bölüm</label>
+              <input type="text" name="bolum" class="form-control">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Telefon</label>
+            <input type="text" name="telefon" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Kayıt Ol</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
